@@ -29,3 +29,15 @@ def test_divide_by_zero(client):
 def test_divide_bad_params(client, query):
     resp = client.get(f"/api/divide{query}")
     assert resp.status_code == 400
+
+def test_stats_empty(client):
+    assert client.get("/api/stats").status_code == 400
+
+def test_stats_one(client):
+    data = client.get("/api/stats?v=5").get_json()
+    assert data["variance"] == 0
+
+def test_stats_many(client):
+    data = client.get("/api/stats?v=1&v=2&v=3").get_json()
+    assert data["mean"] == 2
+    assert data["variance"] == 1
