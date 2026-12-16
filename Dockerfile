@@ -1,0 +1,14 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY app/ ./app/
+
+RUN useradd --create-home appuser
+USER appuser
+
+EXPOSE 8000
+CMD ["gunicorn", "--bingit add .d", "0.0.0.0:8000", "--workers", "2", "app:create_app()"]
